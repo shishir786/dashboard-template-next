@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { startSession } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Eye, EyeOff, Mail, Lock } from "lucide-react";
@@ -42,23 +43,23 @@ export default function LoginPage() {
     e.preventDefault();
 
     if (validateForm()) {
-      // Add your login logic here
-      console.log("Login:", { email, password, rememberMe });
-      // Example: router.push('/');
+      // Add your login logic here, then start the session only if it succeeds
+      startSession(rememberMe);
+      router.push("/");
     }
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-primary/10 via-background to-primary/5 p-4">
+    <div className="from-primary/10 via-background to-primary/5 relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br p-4">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -left-4 top-0 h-72 w-72 animate-pulse rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute -right-4 bottom-0 h-72 w-72 animate-pulse rounded-full bg-primary/20 blur-3xl delay-1000" />
+        <div className="bg-primary/20 absolute top-0 -left-4 h-72 w-72 animate-pulse rounded-full blur-3xl" />
+        <div className="bg-primary/20 absolute -right-4 bottom-0 h-72 w-72 animate-pulse rounded-full blur-3xl delay-1000" />
       </div>
 
       {/* Login Card */}
       <div className="relative w-full max-w-2xl">
-        <div className="bg-card/80 backdrop-blur-xl rounded-2xl border border-border/50 p-8 shadow-2xl">
+        <div className="bg-card/80 border-border/50 rounded-2xl border p-8 shadow-2xl backdrop-blur-xl">
           {/* Logo */}
           <div className="mb-8 flex flex-col items-center">
             <div className="mb-4 flex h-20 w-20 items-center justify-center">
@@ -82,7 +83,7 @@ export default function LoginPage() {
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="text-muted-foreground absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2" />
+                <Mail className="text-muted-foreground absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2" />
                 <Input
                   id="email"
                   type="email"
@@ -104,7 +105,7 @@ export default function LoginPage() {
                 Password
               </label>
               <div className="relative">
-                <Lock className="text-muted-foreground absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2" />
+                <Lock className="text-muted-foreground absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2" />
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
@@ -114,12 +115,12 @@ export default function LoginPage() {
                     setPassword(e.target.value);
                     if (errors.password) setErrors({ ...errors, password: undefined });
                   }}
-                  className={`pl-10 pr-10 ${errors.password ? "border-destructive" : ""}`}
+                  className={`pr-10 pl-10 ${errors.password ? "border-destructive" : ""}`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-muted-foreground hover:text-foreground absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
+                  className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2 transition-colors"
                 >
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
@@ -134,7 +135,7 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="border-input bg-background ring-offset-background focus-visible:ring-ring h-4 w-4 cursor-pointer rounded border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                  className="border-input bg-background ring-offset-background focus-visible:ring-ring h-4 w-4 cursor-pointer rounded border transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                 />
                 <span className="text-foreground text-sm">Remember me</span>
               </label>

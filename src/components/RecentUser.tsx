@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Eye, Ban, ChevronLeft, ChevronRight } from "lucide-react";
+import { Eye, Ban } from "lucide-react";
 import UserDetailsModal from "@/app/users/UserDetailsModal";
 import BlockUserModal from "@/app/admins/BlockUserModal";
-
+import { TableHead, TablePagination } from "@/components/common/table";
 
 const recentUsers = [
   {
@@ -54,7 +54,72 @@ const recentUsers = [
     joinedDate: "9/18/2023",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob",
   },
+  {
+    id: "S006",
+    name: "Carol White",
+    email: "carol@example.com",
+    phone: "555-010-0006",
+    userType: "User",
+    joinedDate: "10/2/2023",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Carol",
+  },
+  {
+    id: "S007",
+    name: "Daniel Green",
+    email: "daniel@example.com",
+    phone: "555-010-0007",
+    userType: "User",
+    joinedDate: "10/20/2023",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Daniel",
+  },
+  {
+    id: "S008",
+    name: "Eva Martinez",
+    email: "eva@example.com",
+    phone: "555-010-0008",
+    userType: "Moderator",
+    joinedDate: "11/5/2023",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Eva",
+  },
+  {
+    id: "S009",
+    name: "Frank Harris",
+    email: "frank@example.com",
+    phone: "555-010-0009",
+    userType: "User",
+    joinedDate: "11/18/2023",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Frank",
+  },
+  {
+    id: "S010",
+    name: "Grace Lee",
+    email: "grace@example.com",
+    phone: "555-010-0010",
+    userType: "User",
+    joinedDate: "12/1/2023",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Grace",
+  },
+  {
+    id: "S011",
+    name: "Henry Clark",
+    email: "henry@example.com",
+    phone: "555-010-0011",
+    userType: "User",
+    joinedDate: "12/9/2023",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Henry",
+  },
+  {
+    id: "S012",
+    name: "Ivy Turner",
+    email: "ivy@example.com",
+    phone: "555-010-0012",
+    userType: "User",
+    joinedDate: "12/22/2023",
+    avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ivy",
+  },
 ];
+
+const itemsPerPage = 5;
 
 type User = (typeof recentUsers)[0];
 
@@ -63,7 +128,7 @@ export default function RecentUser() {
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const [blockUser, setBlockUser] = useState<User | null>(null);
   const [users, setUsers] = useState(recentUsers);
-  const totalPages = 3;
+  const pageUsers = users.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   const handleBlockConfirm = () => {
     if (blockUser) {
@@ -82,33 +147,19 @@ export default function RecentUser() {
       {/* Desktop Table */}
       <div className="hidden overflow-x-auto md:block">
         <table className="min-w-full">
-          <thead className="bg-primary">
-            <tr>
-              <th className="text-primary-foreground px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
-                S.ID
-              </th>
-              <th className="text-primary-foreground px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
-                Full Name
-              </th>
-              <th className="text-primary-foreground px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
-                Email
-              </th>
-              <th className="text-primary-foreground px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
-                Phone No
-              </th>
-              <th className="text-primary-foreground px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
-                User Type
-              </th>
-              <th className="text-primary-foreground px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
-                Joined Date
-              </th>
-              <th className="text-primary-foreground px-6 py-3 text-left text-xs font-medium tracking-wider uppercase">
-                Action
-              </th>
-            </tr>
-          </thead>
+          <TableHead
+            columns={[
+              "S.ID",
+              "Full Name",
+              "Email",
+              "Phone No",
+              "User Type",
+              "Joined Date",
+              "Action",
+            ]}
+          />
           <tbody className="divide-border divide-y">
-            {users.map((user) => (
+            {pageUsers.map((user) => (
               <tr key={user.id} className="hover:bg-muted/30 transition-colors">
                 <td className="text-foreground px-6 py-4 text-sm font-medium whitespace-nowrap">
                   {user.id}
@@ -169,7 +220,7 @@ export default function RecentUser() {
 
       {/* Mobile Card View */}
       <div className="space-y-3 p-3 md:hidden">
-        {users.map((user) => (
+        {pageUsers.map((user) => (
           <div key={user.id} className="bg-muted/30 space-y-3 rounded-lg p-3">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -230,40 +281,13 @@ export default function RecentUser() {
         ))}
       </div>
 
-      {/* Pagination */}
-      <div className="border-border flex items-center justify-center gap-2 border-t p-3 sm:justify-end sm:p-4">
-        <Button
-          variant="outline"
-          size="icon"
-          className="h-7 w-7 sm:h-8 sm:w-8"
-          onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-          disabled={currentPage === 1}
-        >
-          <ChevronLeft className="h-3 w-3 sm:h-4 sm:w-4" />
-        </Button>
-
-        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-          <Button
-            key={page}
-            variant={currentPage === page ? "default" : "outline"}
-            size="icon"
-            className="h-7 w-7 text-xs sm:h-8 sm:w-8 sm:text-sm"
-            onClick={() => setCurrentPage(page)}
-          >
-            {page}
-          </Button>
-        ))}
-
-        <Button
-          variant="outline"
-          size="icon"
-          className="h-7 w-7 sm:h-8 sm:w-8"
-          onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-          disabled={currentPage === totalPages}
-        >
-          <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
-        </Button>
-      </div>
+      <TablePagination
+        page={currentPage}
+        onPageChange={setCurrentPage}
+        pageSize={itemsPerPage}
+        total={users.length}
+        noun="users"
+      />
 
       {/* View User Modal */}
       <UserDetailsModal

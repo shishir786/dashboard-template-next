@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TableHead } from "@/components/common/table";
 
 type ReportStatus = "PENDING" | "REVIEWED" | "RESOLVED";
 
@@ -61,28 +62,7 @@ export default function AdminReportsPage() {
       {/* Table area */}
       <div className="bg-card border-border overflow-x-auto rounded-b-lg border shadow-sm">
         <table className="min-w-full">
-          <thead className="bg-muted/50">
-            <tr>
-              <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                User
-              </th>
-              <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                Consultant
-              </th>
-              <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                Reason
-              </th>
-              <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                Date
-              </th>
-              <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                Status
-              </th>
-              <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                Actions
-              </th>
-            </tr>
-          </thead>
+          <TableHead columns={["User", "Consultant", "Reason", "Date", "Status", "Actions"]} />
           <tbody className="divide-border divide-y">
             {reports.map((r) => (
               <tr key={r.id} className="hover:bg-muted/30 transition-colors">

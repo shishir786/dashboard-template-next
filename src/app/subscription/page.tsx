@@ -1,13 +1,94 @@
 "use client";
 
 import { ManageSubscriptionModal } from "./ManageSubscriptionModal";
-import { Check, Crown, Settings, ChevronLeft, ChevronRight } from "lucide-react";
+import { Check, Crown, Settings } from "lucide-react";
 import { useState } from "react";
+import { TableHead, TablePagination } from "@/components/common/table";
+
+// Sample data - replace with your API data
+const subscribedUsers = [
+  {
+    id: 1,
+    name: "John Doe",
+    email: "john.doe@example.com",
+    plan: "Premium Monthly",
+    startDate: "2024-10-15",
+    nextBilling: "2024-12-15",
+    status: "Active",
+  },
+  {
+    id: 2,
+    name: "Jane Smith",
+    email: "jane.smith@example.com",
+    plan: "Premium Yearly",
+    startDate: "2024-01-20",
+    nextBilling: "2025-01-20",
+    status: "Active",
+  },
+  {
+    id: 3,
+    name: "Mike Johnson",
+    email: "mike.j@example.com",
+    plan: "Premium Monthly",
+    startDate: "2024-11-01",
+    nextBilling: "2024-12-01",
+    status: "Active",
+  },
+  {
+    id: 4,
+    name: "Sarah Williams",
+    email: "sarah.w@example.com",
+    plan: "Premium Yearly",
+    startDate: "2024-03-10",
+    nextBilling: "2025-03-10",
+    status: "Active",
+  },
+  {
+    id: 5,
+    name: "David Brown",
+    email: "david.b@example.com",
+    plan: "Premium Monthly",
+    startDate: "2024-09-05",
+    nextBilling: "2024-12-05",
+    status: "Cancelled",
+  },
+  {
+    id: 6,
+    name: "Emily Davis",
+    email: "emily.d@example.com",
+    plan: "Premium Yearly",
+    startDate: "2024-02-14",
+    nextBilling: "2025-02-14",
+    status: "Active",
+  },
+  {
+    id: 7,
+    name: "Robert Wilson",
+    email: "robert.w@example.com",
+    plan: "Premium Monthly",
+    startDate: "2024-08-22",
+    nextBilling: "2024-12-22",
+    status: "Active",
+  },
+  {
+    id: 8,
+    name: "Lisa Anderson",
+    email: "lisa.a@example.com",
+    plan: "Premium Yearly",
+    startDate: "2024-05-30",
+    nextBilling: "2025-05-30",
+    status: "Active",
+  },
+];
 
 const Subscription = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
+  const currentUsers = subscribedUsers.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage,
+  );
 
   const [monthlyPlan, setMonthlyPlan] = useState({
     name: "Premium Monthly",
@@ -128,193 +209,57 @@ const Subscription = () => {
       {/* Subscribed Users Table */}
       <h1 className="my-8 text-2xl font-bold text-[#0D2357] dark:text-white">Subscribed Users</h1>
       <div className="dark:bg-sidebar rounded-lg border border-[#E2E8F0] bg-white shadow-sm dark:border-[#F4B057]">
-        <div className="p-4 sm:p-6">
+        <div>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead>
-                <tr className="border-b border-[#E2E8F0] dark:border-[#F4B057]">
-                  <th className="pb-3 text-left text-sm font-medium text-[#0D2357] dark:text-white">
-                    User Name
-                  </th>
-                  <th className="pb-3 text-left text-sm font-medium text-[#0D2357] dark:text-white">
-                    Email
-                  </th>
-                  <th className="pb-3 text-left text-sm font-medium text-[#0D2357] dark:text-white">
-                    Plan
-                  </th>
-                  <th className="pb-3 text-left text-sm font-medium text-[#0D2357] dark:text-white">
-                    Start Date
-                  </th>
-                  <th className="pb-3 text-left text-sm font-medium text-[#0D2357] dark:text-white">
-                    Next Billing
-                  </th>
-                  <th className="pb-3 text-center text-sm font-medium text-[#0D2357] dark:text-white">
-                    Status
-                  </th>
-                </tr>
-              </thead>
+              <TableHead
+                columns={["User Name", "Email", "Plan", "Start Date", "Next Billing", "Status"]}
+              />
               <tbody>
-                {(() => {
-                  const allUsers = [
-                    {
-                      id: 1,
-                      name: "John Doe",
-                      email: "john.doe@example.com",
-                      plan: "Premium Monthly",
-                      startDate: "2024-10-15",
-                      nextBilling: "2024-12-15",
-                      status: "Active",
-                    },
-                    {
-                      id: 2,
-                      name: "Jane Smith",
-                      email: "jane.smith@example.com",
-                      plan: "Premium Yearly",
-                      startDate: "2024-01-20",
-                      nextBilling: "2025-01-20",
-                      status: "Active",
-                    },
-                    {
-                      id: 3,
-                      name: "Mike Johnson",
-                      email: "mike.j@example.com",
-                      plan: "Premium Monthly",
-                      startDate: "2024-11-01",
-                      nextBilling: "2024-12-01",
-                      status: "Active",
-                    },
-                    {
-                      id: 4,
-                      name: "Sarah Williams",
-                      email: "sarah.w@example.com",
-                      plan: "Premium Yearly",
-                      startDate: "2024-03-10",
-                      nextBilling: "2025-03-10",
-                      status: "Active",
-                    },
-                    {
-                      id: 5,
-                      name: "David Brown",
-                      email: "david.b@example.com",
-                      plan: "Premium Monthly",
-                      startDate: "2024-09-05",
-                      nextBilling: "2024-12-05",
-                      status: "Cancelled",
-                    },
-                    {
-                      id: 6,
-                      name: "Emily Davis",
-                      email: "emily.d@example.com",
-                      plan: "Premium Yearly",
-                      startDate: "2024-02-14",
-                      nextBilling: "2025-02-14",
-                      status: "Active",
-                    },
-                    {
-                      id: 7,
-                      name: "Robert Wilson",
-                      email: "robert.w@example.com",
-                      plan: "Premium Monthly",
-                      startDate: "2024-08-22",
-                      nextBilling: "2024-12-22",
-                      status: "Active",
-                    },
-                    {
-                      id: 8,
-                      name: "Lisa Anderson",
-                      email: "lisa.a@example.com",
-                      plan: "Premium Yearly",
-                      startDate: "2024-05-30",
-                      nextBilling: "2025-05-30",
-                      status: "Active",
-                    },
-                  ];
-
-                  const startIndex = (currentPage - 1) * itemsPerPage;
-                  const endIndex = startIndex + itemsPerPage;
-                  const currentUsers = allUsers.slice(startIndex, endIndex);
-                  const totalPages = Math.ceil(allUsers.length / itemsPerPage);
-
-                  return (
-                    <>
-                      {currentUsers.map((user) => (
-                        <tr
-                          key={user.id}
-                          className="border-b border-[#E2E8F0] last:border-0 dark:border-[#F4B057]/30"
-                        >
-                          <td className="py-3 text-sm text-[#0D2357] dark:text-white">
-                            {user.name}
-                          </td>
-                          <td className="py-3 text-sm text-[#0D2357] dark:text-white">
-                            {user.email}
-                          </td>
-                          <td className="py-3 text-sm text-[#0D2357] dark:text-white">
-                            {user.plan}
-                          </td>
-                          <td className="py-3 text-sm text-[#0D2357] dark:text-white">
-                            {user.startDate}
-                          </td>
-                          <td className="py-3 text-sm text-[#0D2357] dark:text-white">
-                            {user.nextBilling}
-                          </td>
-                          <td className="py-3 text-center">
-                            <span
-                              className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
-                                user.status === "Active"
-                                  ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
-                                  : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400"
-                              }`}
-                            >
-                              {user.status}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </>
-                  );
-                })()}
+                {currentUsers.map((user) => (
+                  <tr
+                    key={user.id}
+                    className="border-b border-[#E2E8F0] last:border-0 dark:border-[#F4B057]/30"
+                  >
+                    <td className="px-6 py-4 text-sm text-[#0D2357] dark:text-white">
+                      {user.name}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-[#0D2357] dark:text-white">
+                      {user.email}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-[#0D2357] dark:text-white">
+                      {user.plan}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-[#0D2357] dark:text-white">
+                      {user.startDate}
+                    </td>
+                    <td className="px-6 py-4 text-sm text-[#0D2357] dark:text-white">
+                      {user.nextBilling}
+                    </td>
+                    <td className="px-6 py-4">
+                      <span
+                        className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
+                          user.status === "Active"
+                            ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400"
+                            : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400"
+                        }`}
+                      >
+                        {user.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
 
-          {/* Pagination */}
-          <div className="mt-4 flex flex-col items-start justify-between gap-3 border-t border-[#E2E8F0] pt-4 sm:flex-row sm:items-center dark:border-[#F4B057]/30">
-            <div className="text-sm text-[#0D2357] dark:text-white">
-              Showing {(currentPage - 1) * itemsPerPage + 1} to{" "}
-              {Math.min(currentPage * itemsPerPage, 8)} of 8 users
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                disabled={currentPage === 1}
-                className="dark:bg-sidebar flex h-8 w-8 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#0D2357] transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#F4B057] dark:text-white dark:hover:bg-[#F4B057]/10"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              {Array.from({ length: Math.ceil(8 / itemsPerPage) }, (_, i) => i + 1).map((page) => (
-                <button
-                  key={page}
-                  onClick={() => setCurrentPage(page)}
-                  className={`flex h-8 w-8 items-center justify-center rounded border text-sm transition-colors ${
-                    currentPage === page
-                      ? "border-[#F4B057] bg-[#F4B057] text-white"
-                      : "dark:bg-sidebar border-[#E2E8F0] bg-white text-[#0D2357] hover:bg-gray-50 dark:border-[#F4B057] dark:text-white dark:hover:bg-[#F4B057]/10"
-                  }`}
-                >
-                  {page}
-                </button>
-              ))}
-              <button
-                onClick={() =>
-                  setCurrentPage((prev) => Math.min(prev + 1, Math.ceil(8 / itemsPerPage)))
-                }
-                disabled={currentPage === Math.ceil(8 / itemsPerPage)}
-                className="dark:bg-sidebar flex h-8 w-8 items-center justify-center rounded border border-[#E2E8F0] bg-white text-[#0D2357] transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#F4B057] dark:text-white dark:hover:bg-[#F4B057]/10"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
+          <TablePagination
+            page={currentPage}
+            onPageChange={setCurrentPage}
+            pageSize={itemsPerPage}
+            total={subscribedUsers.length}
+            noun="users"
+          />
         </div>
       </div>
 

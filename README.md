@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dashboard Template
 
-## Getting Started
+A starting point for admin dashboards: stat cards, charts, data tables, CRUD modals, settings pages and an auth flow, ready to be connected to your own backend.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Radix UI, Recharts 3, Tiptap, lucide-react.
+
+## Quick start
+
+Requires Node.js 20.9 or newer and [pnpm](https://pnpm.io).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local   # set your API URL
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. You are redirected to `/login`; in the template, any valid email with a password of 6+ characters signs you in.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Production build (includes type checking) |
+| `pnpm start` | Serve the production build |
+| `pnpm format` | Format with Prettier |
+| `pnpm format:check` | Check formatting |
 
-## Learn More
+## Pages
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Content |
+| --- | --- |
+| `/` | Stat cards, charts, calendar, recent users |
+| `/users`, `/admins` | Lists with search, view and block |
+| `/category`, `/products`, `/blogs` | Content management with modals |
+| `/earnings`, `/subscription` | Revenue, transactions and plans |
+| `/reports` | User reports and their status |
+| `/chats`, `/notifications`, `/profile` | Messaging, notifications, account |
+| `/settings/*` | About, FAQ, privacy, terms, change password |
+| `/login`, `/forgot-password`, `/verify-otp`, `/reset-password` | Auth flow |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/          one folder per route, with its modals beside it
+  components/   dashboard widgets
+    common/     sidebar, navbar, table header and pagination
+    ui/         base components (button, card, dialog, chart, ...)
+  context/      notifications
+  lib/          api.ts, session.ts, utils.ts
+  proxy.ts      redirects signed-out visitors to /login
+```
 
-## Deploy on Vercel
+## Make it your own
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Brand:** replace `public/logo.png` and `src/app/favicon.ico`; change the name in `components/common/AppSidebar.tsx` and `Navbar.tsx`; set the title in `app/layout.tsx`.
+- **Menu:** edit the items in `components/common/AppSidebar.tsx`.
+- **Colors:** theme variables, including `--chart-1` to `--chart-5`, are in `app/globals.css` for light and dark.
+- **New page:** add `src/app/<name>/page.tsx` and a sidebar item. It is protected automatically.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Home page widgets
+
+| Component | Use |
+| --- | --- |
+| `StatCards` | Headline numbers with month-on-month change |
+| `UserRatio` | Monthly bar chart with year selector |
+| `EarningChart` | Area chart |
+| `OrdersChart` | Two-series grouped bar chart |
+| `ProgressList` | Labelled percentage bars, for shares or goals |
+| `RecentUser` | Table with actions |
+
+Delete what a project does not need from `src/app/page.tsx`.
+
+## Connecting a backend
+
+All data is **sample data** inside the components and pages. Replace it using the helper in `src/lib/api.ts`, which prefixes `NEXT_PUBLIC_API_URL`, sends cookies and throws on non-2xx responses:
+
+```ts
+import { api } from "@/lib/api";
+
+type User = { id: string; name: string };
+const users = await api<User[]>("/users");
+```
+
+## Authentication
+
+**The included auth is a placeholder and not secure.** `lib/session.ts` sets a plain cookie, and `proxy.ts` only checks that it exists. Before going live:
+
+1. Call your login endpoint in `app/(auth)/login/page.tsx`, and start the session only on success.
+2. Have the backend set an `HttpOnly` cookie and verify it on every API request.
+3. Implement the forgot-password, OTP and reset-password calls.
+
+## Known limits
+
+- There is no test or lint setup.

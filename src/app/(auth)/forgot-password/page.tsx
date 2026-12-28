@@ -33,7 +33,6 @@ export default function ForgotPasswordPage() {
 
     if (validateEmail()) {
       // Add your send OTP logic here
-      console.log("Send OTP to:", email);
       // Redirect to OTP verification page
       router.push(`/verify-otp?email=${encodeURIComponent(email)}`);
     }

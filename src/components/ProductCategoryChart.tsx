@@ -59,8 +59,12 @@ export function ProductCategoryChart({ data }: ProductCategoryChartProps) {
             <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
             <Pie data={processedData} dataKey="count" nameKey="category" />
             <ChartLegend
-              content={<ChartLegendContent nameKey="category" />}
-              className="-translate-y-2 flex-wrap gap-2 *:basis-1/4 *:justify-center"
+              content={
+                <ChartLegendContent
+                  nameKey="category"
+                  className="-translate-y-2 flex-wrap gap-2 *:basis-1/4 *:justify-center"
+                />
+              }
             />
           </PieChart>
         </ChartContainer>

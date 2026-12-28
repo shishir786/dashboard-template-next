@@ -33,10 +33,11 @@ import {
   SidebarSeparator,
   useSidebar,
 } from "../ui/sidebar";
+import { endSession } from "@/lib/session";
 
 const items = [
   {
-    title: "Dashbaord",
+    title: "Dashboard",
     url: "/",
     icon: LayoutDashboard,
   },
@@ -114,7 +115,7 @@ const AppSidebar = () => {
             />
           </div>
           <span className="text-center text-xl font-bold group-data-[collapsible=icon]:hidden md:text-2xl">
-            DS
+            Abdullah Shishir
           </span>
         </div>
       </SidebarHeader>
@@ -203,9 +204,7 @@ const AppSidebar = () => {
               <Button
                 type="button"
                 onClick={() => {
-                  // Add your logout logic here
-                  console.log("User logged out");
-                  // Example: router.push('/login');
+                  endSession();
                   setLogoutModalOpen(false);
                 }}
                 className="bg-destructive hover:bg-destructive/90 text-destructive-foreground flex-1"

@@ -4,8 +4,9 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Search, Eye, Trash2, ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { Search, Eye, Trash2, Plus } from "lucide-react";
 import CreateBlogModal from "./CreateBlogModal";
+import { TableHead, TablePagination } from "@/components/common/table";
 
 type Blog = {
   id: string;
@@ -132,28 +133,7 @@ function BlogsTable({
       <div className="bg-card border-border hidden overflow-hidden rounded-b-lg border shadow-sm md:block">
         <div className="overflow-x-auto">
           <table className="min-w-full">
-            <thead className="bg-muted/50">
-              <tr>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  No
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Title
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Author
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Category
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Created Date
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Action
-                </th>
-              </tr>
-            </thead>
+            <TableHead columns={["No", "Title", "Author", "Category", "Created Date", "Action"]} />
             <tbody className="divide-border divide-y">
               {blogs.map((blog, idx) => (
                 <tr key={blog.id} className="hover:bg-muted/30 transition-colors">
@@ -273,7 +253,6 @@ export default function BlogsPage() {
       blog.category.toLowerCase().includes(query.toLowerCase()),
   );
 
-  const totalPages = Math.ceil(filtered.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedBlogs = filtered.slice(startIndex, endIndex);
@@ -342,52 +321,13 @@ export default function BlogsPage() {
         />
       </div>
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="bg-card border-border rounded-b-lg border-t p-4">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <div className="text-muted-foreground text-sm">
-              Showing {startIndex + 1} to {Math.min(endIndex, filtered.length)} of {filtered.length}{" "}
-              blogs
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-                className="h-8"
-              >
-                <ChevronLeft className="h-4 w-4" />
-                <span className="ml-1 hidden sm:inline">Previous</span>
-              </Button>
-              <div className="flex items-center gap-1">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                  <Button
-                    key={page}
-                    variant={currentPage === page ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setCurrentPage(page)}
-                    className="h-8 w-8 p-0"
-                  >
-                    {page}
-                  </Button>
-                ))}
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-                className="h-8"
-              >
-                <span className="mr-1 hidden sm:inline">Next</span>
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <TablePagination
+        page={currentPage}
+        onPageChange={setCurrentPage}
+        pageSize={itemsPerPage}
+        total={filtered.length}
+        noun="blogs"
+      />
 
       {/* Create Blog Modal */}
       <CreateBlogModal

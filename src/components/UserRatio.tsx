@@ -89,7 +89,7 @@ export function UserRatio() {
             data={chartData}
             barCategoryGap="20%"
             barGap={2}
-            margin={{ left: -20, right: 10, top: 10, bottom: 0 }}
+            margin={{ left: 0, right: 10, top: 10, bottom: 0 }}
           >
             <CartesianGrid vertical={false} />
             <XAxis

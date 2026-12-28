@@ -2,13 +2,13 @@
 
 import React from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Search, Eye, Ban, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, Eye, Ban } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import BlockedUsersModal from "./BlockedUsersModal";
 import UserDetailsModal from "./UserDetailsModal";
 import BlockUserModal from "../admins/BlockUserModal";
-
+import { TableHead, TablePagination } from "@/components/common/table";
 
 const seedUsers = [
   {
@@ -86,28 +86,9 @@ function UsersTable({
       <div className="bg-card border-border hidden overflow-hidden rounded-b-lg border shadow-sm md:block">
         <div className="overflow-x-auto">
           <table className="min-w-full">
-            <thead className="bg-muted/50">
-              <tr>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  No
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  User Name
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Phone Number
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Joined Date
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Email
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Action
-                </th>
-              </tr>
-            </thead>
+            <TableHead
+              columns={["No", "User Name", "Phone Number", "Joined Date", "Email", "Action"]}
+            />
             <tbody className="divide-border divide-y">
               {users.map((u, idx) => (
                 <tr key={u.id} className="hover:bg-muted/30 transition-colors">
@@ -247,7 +228,6 @@ export default function UsersPage() {
       u.email.toLowerCase().includes(query.toLowerCase()),
   );
 
-  const totalPages = Math.ceil(filtered.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedUsers = filtered.slice(startIndex, endIndex);
@@ -335,52 +315,13 @@ export default function UsersPage() {
         />
       </div>
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="bg-card border-border rounded-b-lg border-t p-4">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <div className="text-muted-foreground text-sm">
-              Showing {startIndex + 1} to {Math.min(endIndex, filtered.length)} of {filtered.length}{" "}
-              users
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-                className="h-8"
-              >
-                <ChevronLeft className="h-4 w-4" />
-                <span className="ml-1 hidden sm:inline">Previous</span>
-              </Button>
-              <div className="flex items-center gap-1">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                  <Button
-                    key={page}
-                    variant={currentPage === page ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setCurrentPage(page)}
-                    className="h-8 w-8 p-0"
-                  >
-                    {page}
-                  </Button>
-                ))}
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-                className="h-8"
-              >
-                <span className="mr-1 hidden sm:inline">Next</span>
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <TablePagination
+        page={currentPage}
+        onPageChange={setCurrentPage}
+        pageSize={itemsPerPage}
+        total={filtered.length}
+        noun="users"
+      />
 
       {/* View User Modal */}
       <UserDetailsModal

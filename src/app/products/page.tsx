@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Search, Plus, Trash2, ChevronLeft, ChevronRight, Edit } from "lucide-react";
+import { Search, Plus, Trash2, Edit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import CreateProductModal from "./CreateProductModal";
@@ -15,6 +15,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { ProductCategoryChart } from "@/components/ProductCategoryChart";
+import { TableHead, TablePagination } from "@/components/common/table";
 
 // Inline DeleteProductModal
 function DeleteProductModal({
@@ -62,7 +63,7 @@ const seedProducts = [
     price: 999,
     stock: 50,
     description: "The latest iPhone with A16 Bionic chip.",
-    image: "https://images.unsplash.com/photo-1664478546384-d57ffe74a797?w=800&q=80",
+    image: "https://placehold.co/600x400?text=iPhone",
   },
   {
     id: "2",
@@ -148,34 +149,18 @@ function ProductTable({
       <div className="bg-card border-border hidden overflow-hidden rounded-b-lg border shadow-sm md:block">
         <div className="overflow-x-auto">
           <table className="min-w-full">
-            <thead className="bg-muted/50">
-              <tr>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  No
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Image
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Product Name
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Category
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Sub Category
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Price
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Stock
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Action
-                </th>
-              </tr>
-            </thead>
+            <TableHead
+              columns={[
+                "No",
+                "Image",
+                "Product Name",
+                "Category",
+                "Sub Category",
+                "Price",
+                "Stock",
+                "Action",
+              ]}
+            />
             <tbody className="divide-border divide-y">
               {products.map((product, idx) => (
                 <tr key={product.id} className="hover:bg-muted/30 transition-colors">
@@ -310,7 +295,6 @@ export default function ProductsPage() {
 
   const filtered = products.filter((p) => p.name.toLowerCase().includes(query.toLowerCase()));
 
-  const totalPages = Math.ceil(filtered.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedProducts = filtered.slice(startIndex, endIndex);
@@ -411,52 +395,13 @@ export default function ProductsPage() {
         />
       </div>
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="bg-card border-border rounded-b-lg border-t p-4">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <div className="text-muted-foreground text-sm">
-              Showing {startIndex + 1} to {Math.min(endIndex, filtered.length)} of {filtered.length}{" "}
-              products
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-                className="h-8"
-              >
-                <ChevronLeft className="h-4 w-4" />
-                <span className="ml-1 hidden sm:inline">Previous</span>
-              </Button>
-              <div className="flex items-center gap-1">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                  <Button
-                    key={page}
-                    variant={currentPage === page ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setCurrentPage(page)}
-                    className="h-8 w-8 p-0"
-                  >
-                    {page}
-                  </Button>
-                ))}
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-                className="h-8"
-              >
-                <span className="mr-1 hidden sm:inline">Next</span>
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <TablePagination
+        page={currentPage}
+        onPageChange={setCurrentPage}
+        pageSize={itemsPerPage}
+        total={filtered.length}
+        noun="products"
+      />
 
       {/* Create Product Modal */}
       <CreateProductModal

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Search, Eye, Ban, ChevronLeft, ChevronRight, Edit } from "lucide-react";
+import { Search, Eye, Ban, Edit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import BlockedUsersModal from "../users/BlockedUsersModal";
@@ -10,6 +10,7 @@ import UserDetailsModal from "../users/UserDetailsModal";
 import BlockUserModal from "./BlockUserModal";
 import CreateAdminModal from "./CreateAdminModal";
 import EditAdminModal from "./EditAdminModal";
+import { TableHead, TablePagination } from "@/components/common/table";
 
 const seedAdmins = [
   {
@@ -141,31 +142,17 @@ function AdminsTable({
       <div className="bg-card border-border hidden overflow-hidden rounded-b-lg border shadow-sm md:block">
         <div className="overflow-x-auto">
           <table className="min-w-full">
-            <thead className="bg-muted/50">
-              <tr>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  No
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Admin Name
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Role
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Phone Number
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Joined Date
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Email
-                </th>
-                <th className="text-muted-foreground px-6 py-4 text-left text-xs font-medium tracking-wider uppercase">
-                  Action
-                </th>
-              </tr>
-            </thead>
+            <TableHead
+              columns={[
+                "No",
+                "Admin Name",
+                "Role",
+                "Phone Number",
+                "Joined Date",
+                "Email",
+                "Action",
+              ]}
+            />
             <tbody className="divide-border divide-y">
               {admins.map((a, idx) => (
                 <tr key={a.id} className="hover:bg-muted/30 transition-colors">
@@ -335,7 +322,6 @@ export default function AdminsPage() {
       a.email.toLowerCase().includes(query.toLowerCase()),
   );
 
-  const totalPages = Math.ceil(filtered.length / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedAdmins = filtered.slice(startIndex, endIndex);
@@ -443,52 +429,13 @@ export default function AdminsPage() {
         />
       </div>
 
-      {/* Pagination */}
-      {totalPages > 1 && (
-        <div className="bg-card border-border rounded-b-lg border-t p-4">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <div className="text-muted-foreground text-sm">
-              Showing {startIndex + 1} to {Math.min(endIndex, filtered.length)} of {filtered.length}{" "}
-              admins
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-                className="h-8"
-              >
-                <ChevronLeft className="h-4 w-4" />
-                <span className="ml-1 hidden sm:inline">Previous</span>
-              </Button>
-              <div className="flex items-center gap-1">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                  <Button
-                    key={page}
-                    variant={currentPage === page ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setCurrentPage(page)}
-                    className="h-8 w-8 p-0"
-                  >
-                    {page}
-                  </Button>
-                ))}
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-                className="h-8"
-              >
-                <span className="mr-1 hidden sm:inline">Next</span>
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <TablePagination
+        page={currentPage}
+        onPageChange={setCurrentPage}
+        pageSize={itemsPerPage}
+        total={filtered.length}
+        noun="admins"
+      />
 
       {/* View Admin Modal */}
       <UserDetailsModal

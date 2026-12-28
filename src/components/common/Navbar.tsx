@@ -26,7 +26,7 @@ const Navbar = () => {
 
       {/* Main navbar */}
       <div
-        className={`bg-sidebar fixed top-3 right-0 z-40 mx-2 h-[68px] rounded-lg rounded-t-none shadow-md transition-all duration-300 md:top-5 md:mx-5 md:h-[84px] ${sidebarOpen ? "md:left-77" : "md:left-22"}`}
+        className={`bg-sidebar fixed top-3 right-0 left-0 z-40 mx-2 h-[68px] rounded-lg rounded-t-none shadow-md transition-all duration-300 md:top-5 md:mx-5 md:h-[84px] ${sidebarOpen ? "md:left-77" : "md:left-22"}`}
       >
         <div className="ml-2 flex h-full w-full items-center justify-between px-2 md:ml-5 md:px-4">
           {/* Left Section */}
@@ -42,7 +42,7 @@ const Navbar = () => {
             </button>
             <div className="flex min-w-0 flex-col">
               <h1 className="truncate text-base leading-tight font-bold text-gray-900 md:text-xl dark:text-white">
-                Welcome, DS
+                Welcome, Abdullah Shishir
               </h1>
               <p className="-mt-1 hidden text-xs font-semibold text-gray-900 sm:block md:text-sm dark:text-white">
                 Have a nice day!
